@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media to URL - Modern Converter</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Menggunakan Google Fonts untuk tampilan premium -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="background-effects">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <div class="icon-header">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+      </div>
+      <h1>Media to URL</h1>
+      <p class="subtitle">Konversi foto & video menjadi link instan</p>
+    </div>
+
+    <div class="drop-zone" id="dropZone">
+      <div class="icon-upload">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+      </div>
+      <p>Klik atau <span>drag & drop</span> file di sini</p>
+      <p class="hint">Mendukung JPG, PNG, GIF, MP4, WEBM (Max 200MB)</p>
+    </div>
+    <input type="file" id="fileInput" accept="image/*,video/*">
+
+    <div class="preview" id="preview">
+      <div id="previewContent"></div>
+      <div class="file-info" id="fileInfo"></div>
+    </div>
+
+    <button id="uploadBtn" disabled>
+      <span>Upload & Dapatkan URL</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+    </button>
+
+    <div class="status" id="status"></div>
+
+    <div class="result" id="result">
+      <label>Link Langsung (Direct URL)</label>
+      <div class="url-box">
+        <input type="text" id="resultUrl" readonly placeholder="Link akan muncul di sini...">
+        <button id="copyBtn" title="Copy Link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
