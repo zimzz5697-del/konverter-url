@@ -70,12 +70,12 @@ function handleFile(file) {
   uploadBtn.disabled = false;
 }
 
-// UPLOAD KE CATBOX
+// UPLOAD KE CATBOX VIA PROXY (Agar tidak diblokir Vercel)
 async function uploadFile() {
   if (!selectedFile) return;
 
   uploadBtn.disabled = true;
-  showStatus('⏳ Mengunggah ke server...', 'loading');
+  showStatus('⏳ Mengunggah ke server... (Mohon tunggu)', 'loading');
   result.style.display = 'none';
 
   try {
@@ -83,28 +83,34 @@ async function uploadFile() {
     formData.append('reqtype', 'fileupload');
     formData.append('fileToUpload', selectedFile);
 
-    const res = await fetch('https://catbox.moe/user/api.php', {
+    // MENGGUNAKAN PROXY ALLORIGINS UNTUK MENEMBUS BLOKIRAN CORS
+    const proxyUrl = 'https://api.allorigins.win/raw?url=';
+    const targetUrl = encodeURIComponent('https://catbox.moe/user/api.php');
+
+    const res = await fetch(proxyUrl + targetUrl, {
       method: 'POST',
       body: formData
     });
 
     const url = await res.text(); 
 
+    // Cek jika berhasil mendapatkan URL
     if (res.ok && url.startsWith('http')) {
       resultUrl.value = url;
       result.style.display = 'block';
-      showStatus('✅ Berhasil diunggah!', 'success');
+      showStatus('✅ Berhasil diunggah! Link siap digunakan.', 'success');
     } else {
       throw new Error('Server Catbox menolak atau sibuk.');
     }
   } catch (err) {
     console.warn("Catbox error, fallback ke data URL", err);
     
+    // CADANGAN: Jika proxy juga gagal, tampilkan link darurat Base64
     const reader = new FileReader();
     reader.onload = (e) => {
       resultUrl.value = e.target.result;
       result.style.display = 'block';
-      showStatus('⚠️ Server gagal (Link Darurat Base64 digunakan)', 'error');
+      showStatus('⚠️ Gagal terhubung ke server. Link Base64 digunakan.', 'error');
       uploadBtn.disabled = false;
     };
     reader.readAsDataURL(selectedFile);
@@ -115,7 +121,7 @@ async function uploadFile() {
   }
 }
 
-// HELPER
+// HELPER UNTUK MENAMPILKAN STATUS
 function showStatus(msg, type) {
   statusEl.textContent = msg;
   statusEl.className = 'status ' + type;
