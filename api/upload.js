@@ -5,7 +5,9 @@ export const config = {
 };
 
 export default async function handler(req, res) {
-  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
 
   try {
     const chunks = [];
@@ -23,9 +25,11 @@ export default async function handler(req, res) {
     });
 
     const data = await response.text();
+    
+    // Kirim balik hasil URL dari Catbox ke frontend
     res.status(200).send(data);
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ error: 'Gagal upload ke Catbox' });
+    console.error("API Error:", error);
+    res.status(500).json({ error: 'Gagal upload' });
   }
 }
