@@ -70,7 +70,7 @@ function handleFile(file) {
   uploadBtn.disabled = false;
 }
 
-// UPLOAD KE CATBOX VIA PROXY (Agar tidak diblokir Vercel)
+// UPLOAD KE CATBOX VIA CORSPROXY.IO
 async function uploadFile() {
   if (!selectedFile) return;
 
@@ -83,11 +83,11 @@ async function uploadFile() {
     formData.append('reqtype', 'fileupload');
     formData.append('fileToUpload', selectedFile);
 
-    // MENGGUNAKAN PROXY ALLORIGINS UNTUK MENEMBUS BLOKIRAN CORS
-    const proxyUrl = 'https://api.allorigins.win/raw?url=';
-    const targetUrl = encodeURIComponent('https://catbox.moe/user/api.php');
+    // MENGGUNAKAN CORS PROXY BARU (CORSProxy.io)
+    const targetUrl = 'https://catbox.moe/user/api.php';
+    const proxyUrl = 'https://corsproxy.io/?url=' + encodeURIComponent(targetUrl);
 
-    const res = await fetch(proxyUrl + targetUrl, {
+    const res = await fetch(proxyUrl, {
       method: 'POST',
       body: formData
     });
@@ -103,7 +103,7 @@ async function uploadFile() {
       throw new Error('Server Catbox menolak atau sibuk.');
     }
   } catch (err) {
-    console.warn("Catbox error, fallback ke data URL", err);
+    console.warn("Upload error:", err);
     
     // CADANGAN: Jika proxy juga gagal, tampilkan link darurat Base64
     const reader = new FileReader();
